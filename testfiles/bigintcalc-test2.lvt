@@ -13,31 +13,7 @@
 \usepackage{qstest}
 \IncludeTests{*}
 \LogTests{log}{*}{*}
-\newcommand*{\TestSpaceAtEnd}[1]{%
-  \edef\resultA{#1}%
-  \edef\resultB{#1 }%
-  \Expect*{\resultA\space}*{\resultB}%
-}
-\newcommand*{\TestResult}[2]{%
-  \edef\result{#1}%
-  \Expect*{\result}{#2}%
-}
-\newcommand*{\TestResultTwoExpansions}[2]{%
-  \expandafter\expandafter\expandafter\Expect
-  \expandafter\expandafter\expandafter{#1}{#2}%
-}
-\newcount\TestCount
-\newcommand*{\TestArg}[1]{\numexpr#1\relax}
-\newcommand*{\TestTeXDivide}[2]{%
-  \TestCount=\TestArg{#1}\relax
-  \divide\TestCount by \TestArg{#2}\relax
-  \Expect*{\bigintcalcDiv{#1}{#2}}*{\the\TestCount}%
-}
-\newcommand*{\Test}[2]{%
-  \TestResult{#1}{#2}%
-  \TestResultTwoExpansions{#1}{#2}%
-  \TestSpaceAtEnd{#1}%
-}
+\input{bigintcalc-testlib.tex}
 \newcommand*{\TestExch}[2]{\Test{#2}{#1}}
 \newcommand*{\TestInv}[2]{%
   \Test{\bigintcalcInv{#1}}{#2}%
@@ -170,42 +146,6 @@
 }
 \newcommand*{\TestPow}[3]{%
   \Test{\bigintcalcPow{#1}{#2}}{#3}%
-}
-\newcommand*{\TestDiv}[3]{%
-  \Test{\bigintcalcDiv{#1}{#2}}{#3}%
-  \TestTeXDivide{#1}{#2}%
-}
-\newcommand*{\TestDivBig}[3]{%
-  \Test{\bigintcalcDiv{#1}{#2}}{#3}%
-  \edef\x{%
-    \noexpand\Test{%
-      \noexpand\BigIntCalcDiv\bigintcalcAbs{#1}!\bigintcalcAbs{#2}!%
-    }{\bigintcalcAbs{#3}}%
-  }%
-  \x
-}
-\newcommand*{\TestMod}[3]{%
-  \Test{\bigintcalcMod{#1}{#2}}{#3}%
-  \ifcase\ifcase\bigintcalcSgn{#1} 0%
-         \or
-           \ifcase\bigintcalcSgn{#2} 1%
-           \or 0%
-           \else 1%
-           \fi
-         \else
-           \ifcase\bigintcalcSgn{#2} 1%
-           \or 1%
-           \else 0%
-           \fi
-         \fi\relax
-    \edef\x{%
-      \noexpand\Test{%
-        \noexpand\BigIntCalcMod
-        \bigintcalcAbs{#1}!\bigintcalcAbs{#2}!%
-      }{\bigintcalcAbs{#3}}%
-    }%
-    \x
-  \fi
 }
 \begingroup\expandafter\expandafter\expandafter\endgroup
 \expandafter\ifx\csname pdfresettimer\endcsname\relax

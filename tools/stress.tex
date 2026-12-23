@@ -1,0 +1,21 @@
+% Stress test harness for \bigintcalcDiv, run by stress.py.
+% Unlike qstest it logs each wrong result on a single line.
+\documentclass{article}
+\makeatletter
+\chardef\BIC@TestMode=1 %
+\makeatother
+\usepackage{bigintcalc}
+\newenvironment{qstest}[2]{}{}
+\newcommand*{\TestDiv}[3]{%
+  % The end of a paragraph resets TeX's limit of 100 errors.
+  \typeout{CASE #1 / #2}\leavevmode\par
+  \edef\result{\bigintcalcDiv{#1}{#2}}%
+  \edef\expected{#3}%
+  \ifx\result\expected
+  \else
+    \typeout{FAIL #1 / #2 = #3, got \detokenize\expandafter{\result}}%
+  \fi
+}
+\begin{document}
+\input{testdiv}
+\end{document}
