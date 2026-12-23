@@ -182,6 +182,7 @@
       \noexpand\BigIntCalcDiv\bigintcalcAbs{#1}!\bigintcalcAbs{#2}!%
     }{\bigintcalcAbs{#3}}%
   }%
+  \x
 }
 \newcommand*{\TestMod}[3]{%
   \Test{\bigintcalcMod{#1}{#2}}{#3}%
@@ -356,7 +357,6 @@
 \end{qstest}
 
 \begin{qstest}{odd}{odd}
-\tracingmacros=1
   \TestOdd{0}{0}%
   \TestOdd{1}{1}%
   \TestOdd{2}{0}%
