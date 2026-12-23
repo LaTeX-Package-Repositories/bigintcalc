@@ -639,6 +639,9 @@
   \TestDiv{29}{3}{9}%
   \TestDiv{30}{3}{10}%
   \TestDiv{31}{3}{10}%
+  % https://github.com/LaTeX-Package-Repositories/bigintcalc/issues/2
+  \TestDiv{100000000}{100}{1000000}%
+  \TestDiv{1000}{5}{200}%
   \TestDivBig{17363436332507}{24702}{702916214}%
 \end{qstest}
 
