@@ -1,0 +1,67 @@
+\input{regression-test}
+\NeedsTeXFormat{LaTeX2e}
+\nofiles
+\documentclass{article}
+\makeatletter
+\chardef\BIC@TestMode=1 %
+\makeatother
+\usepackage{bigintcalc}
+\usepackage{qstest}
+\IncludeTests{*}
+\LogTests{log}{*}{*}
+\input{bigintcalc-testlib.tex}
+\makeatletter
+\START
+
+% Zeros in the quotient, one-digit divisor.
+\begin{qstest}{div-zero-single}{div-zero-single}
+  \TestDiv{303}{3}{101}%
+  \TestMod{303}{3}{0}%
+  \TestDiv{304}{3}{101}%
+  \TestMod{304}{3}{1}%
+  \TestDiv{305}{3}{101}%
+  \TestMod{305}{3}{2}%
+  \TestDiv{-305}{3}{-101}%
+  \TestMod{-305}{3}{1}%
+  \TestDiv{305}{-3}{-101}%
+  \TestMod{305}{-3}{-1}%
+  \TestDiv{-305}{-3}{101}%
+  \TestMod{-305}{-3}{-2}%
+  \TestDiv{3003}{3}{1001}%
+  \TestMod{3003}{3}{0}%
+  \TestDiv{30005}{3}{10001}%
+  \TestMod{30005}{3}{2}%
+  \TestDiv{1005}{5}{201}%
+  \TestMod{1005}{5}{0}%
+  \TestDivBig{3000000000005}{3}{1000000000001}%
+  \TestMod{3000000000005}{3}{2}%
+\end{qstest}
+
+% Zeros in the quotient, longer divisor.
+\begin{qstest}{div-zero-multi}{div-zero-multi}
+  \TestDiv{10010}{10}{1001}%
+  \TestMod{10010}{10}{0}%
+  \TestDiv{10019}{10}{1001}%
+  \TestMod{10019}{10}{9}%
+  \TestDiv{100010}{10}{10001}%
+  \TestMod{100010}{10}{0}%
+  \TestDiv{-10010}{10}{-1001}%
+  \TestMod{-10010}{10}{0}%
+  \TestDiv{10010}{-10}{-1001}%
+  \TestMod{10010}{-10}{0}%
+  \TestDiv{12357346}{12345}{1001}%
+  \TestMod{12357346}{12345}{1}%
+  \TestDivBig{12345000000000000}{12345}{1000000000000}%
+  \TestMod{12345000000000000}{12345}{0}%
+  \TestDivBig{10000000000099999999899999999999}{99999999999999999999}{100000000001}%
+  \TestMod{10000000000099999999899999999999}{99999999999999999999}{0}%
+\end{qstest}
+
+% Wrong result and a cascade of errors.
+\begin{qstest}{div-runaway}{div-runaway}
+  \TestDivBig{306091215182124270}{3}{102030405060708090}%
+  \TestMod{306091215182124270}{3}{0}%
+\end{qstest}
+
+\begin{document}
+\end{document}
